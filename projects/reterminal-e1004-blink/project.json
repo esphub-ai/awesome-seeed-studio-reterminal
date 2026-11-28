@@ -1,0 +1,9 @@
+{
+  "id": "8e64dd77-bee3-4958-a493-dc8ee53ffe08",
+  "name": "reTerminal E1004 Blink",
+  "description": "Blink the onboard user LED on GPIO48 every half second.",
+  "boards": [
+    "seeed-studio/reterminal-e1004"
+  ],
+  "upstream": "https://github.com/Seeed-Projects/OSHW-reTerminal-Series-E-D/blob/8e03627d41f63b4133e606cb25c5c81b9d251494/examples/base/LED_Control/LED_Control.ino"
+}
