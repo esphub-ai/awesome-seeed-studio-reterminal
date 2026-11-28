@@ -6,5 +6,9 @@
     "seeed-studio/reterminal-e1001",
     "seeed-studio/reterminal-e1002"
   ],
-  "upstream": "https://github.com/Seeed-Projects/OSHW-reTerminal-Series-E-D/blob/8e03627d41f63b4133e606cb25c5c81b9d251494/examples/base/LED_Control/LED_Control.ino"
+  "upstream": "https://github.com/Seeed-Projects/OSHW-reTerminal-Series-E-D/blob/8e03627d41f63b4133e606cb25c5c81b9d251494/examples/base/LED_Control/LED_Control.ino",
+  "tags": [
+    "example"
+  ],
+  "author_id": "seeed-studio"
 }
