@@ -11,13 +11,12 @@ EspHub projects and firmware examples for the **Seeed Studio reTerminal E** seri
 | `seeed-studio/reterminal-e1003` | Seeed Studio reTerminal E1003 | `esp32s3` | 32 MB (Quad) | Octal |
 | `seeed-studio/reterminal-e1004` | Seeed Studio reTerminal E1004 | `esp32s3` | 32 MB (Quad) | Octal |
 
-## Projects
+## Projects (0)
+
+No native ESP-IDF projects yet. Arduino and UiFlow example ports are not carried in this repository; projects added here are native ESP-IDF apps that pull upstream code through FetchContent with minimal patches.
 
 | Slug | Name | Boards | EspHub Project ID |
 |---|---|---|---|
-| `blink` | reTerminal E1001 / E1002 Blink | `seeed-studio/reterminal-e1001`, `seeed-studio/reterminal-e1002` | `b512bf5b-654e-461f-a80f-9800f1eb0ca6` |
-| `reterminal-e1003-blink` | reTerminal E1003 Blink | `seeed-studio/reterminal-e1003` | `302b1f00-b887-4370-ae0e-2dda247d0347` |
-| `reterminal-e1004-blink` | reTerminal E1004 Blink | `seeed-studio/reterminal-e1004` | `8e64dd77-bee3-4958-a493-dc8ee53ffe08` |
 
 ## Local Validation & Build
 
