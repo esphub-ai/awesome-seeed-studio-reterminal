@@ -1,0 +1,150 @@
+diff --git a/lib/wificaptive/src/WifiCaptive.cpp b/lib/wificaptive/src/WifiCaptive.cpp
+index 260b4f3..748c3d5 100644
+--- a/lib/wificaptive/src/WifiCaptive.cpp
++++ b/lib/wificaptive/src/WifiCaptive.cpp
+@@ -13,6 +13,9 @@
+ #include "esp_event.h"
+ #include "esp_wifi.h"
+ #include "wifi-helpers.h"
++#ifdef ESP_PLATFORM
++#include <eh_agent.h>
++#endif
+ void goToSleep(void);
+ void saveShipmentStarted(void);
+ void showMessageWithLogo(MSG message_type);
+@@ -263,6 +266,11 @@ bool WifiCaptive::startPortal() {
+       if (res) {
+         _connectionState = WifiConnectionState::Connected;
+         saveWifiCredentials(credentials);
++#ifdef ESP_PLATFORM
++        if (!credentials.isEnterprise) {
++          eh_wifi_add(credentials.ssid.c_str(), credentials.pswd.c_str(), false);
++        }
++#endif
+         if (_api_server_given) saveApiServer(_api_server);
+         succesfullyConnected = true;
+         break;
+@@ -527,6 +535,9 @@ bool WifiCaptive::forgetWifiCredentials(int index, const String &ssid) {
+     _lastIndex--;
+   }
+   writeWifiCredentials();
++#ifdef ESP_PLATFORM
++  eh_wifi_remove(ssid.c_str());
++#endif
+   return true;
+ }
+ 
+diff --git a/src/filesystem.cpp b/src/filesystem.cpp
+index 05451cf..8af2124 100644
+--- a/src/filesystem.cpp
++++ b/src/filesystem.cpp
+@@ -4,13 +4,8 @@
+ #include <inttypes.h>
+ #include <trmnl_log.h>
+ 
+-#if defined(PARALLEL_EPD)
+ #include <LittleFS.h>
+ #define FS LittleFS
+-#else
+-#include <SPIFFS.h>
+-#define FS SPIFFS
+-#endif
+ 
+ /**
+  * @brief Function to init the filesystem
+@@ -18,7 +13,7 @@
+  * @return bool result
+  */
+ bool filesystem_init(void) {
+-  if (!FS.begin(true)) {
++  if (!FS.begin(true, "/littlefs", 10, "data")) {
+     Log_fatal("Failed to mount filesystem");
+     ESP.restart();
+     return false;
+diff --git a/src/services/firmware_update.cpp b/src/services/firmware_update.cpp
+index e17ce9f..17eab32 100644
+--- a/src/services/firmware_update.cpp
++++ b/src/services/firmware_update.cpp
+@@ -1,5 +1,4 @@
+ #include <HTTPClient.h>
+-#include <Update.h>
+ #include <WiFi.h>
+ #include <http_client.h>
+ #include <ota_schedule.h>
+@@ -21,8 +20,10 @@ FirmwareUpdateService::FirmwareUpdateService(Persistence &persistence, Clock &cl
+       _firmwareUrl{0} {}
+ 
+ bool FirmwareUpdateService::isUpdateDue(bool update_firmware, const String &firmware_url) {
+-  Log_info("%s [%d]: update_firmware: %d\r\n", __FILE__, __LINE__, update_firmware);
+-  if (!update_firmware) return false;
++  Log_info("%s [%d]: update_firmware: %d (OTA disabled; managed by EspHub Bootloader)\r\n", __FILE__, __LINE__,
++           update_firmware);
++  (void)firmware_url;
++  return false;
+ 
+   Log_info("%s [%d]: update firmware. Check URL\r\n", __FILE__, __LINE__);
+   if (firmware_url.length() == 0) {
+@@ -44,6 +45,9 @@ bool FirmwareUpdateService::isUpdateDue(bool update_firmware, const String &firm
+ }
+ 
+ bool FirmwareUpdateService::performFirmwareUpdate() {
++  Log_info("%s [%d]: Firmware OTA disabled; use EspHub Bootloader\r\n", __FILE__, __LINE__);
++  return false;
++#if 0
+ #ifdef BOARD_TRMNL_X
+   if (g_modem && WifiCaptivePortal.getLastCredentials().is5GHz) {
+     Log_info("%s [%d]: Starting modem OTA download...\r\n", __FILE__, __LINE__);
+@@ -148,6 +152,7 @@ bool FirmwareUpdateService::performFirmwareUpdate() {
+     return false;
+   });
+   return ota_ok;
++#endif
+ }
+ 
+ FirmwareUpdateResult FirmwareUpdateService::performUpdate() {
+diff --git a/src/wifi_session.cpp b/src/wifi_session.cpp
+index 2996ca4..24b6035 100644
+--- a/src/wifi_session.cpp
++++ b/src/wifi_session.cpp
+@@ -19,7 +19,40 @@
+ #include <vector>
+ #endif
+ 
+-void wifiSessionInit(void) { WifiCaptivePortal.setHostname(getWifiClientHostname()); }
++#ifdef ESP_PLATFORM
++#include <eh_agent.h>
++#include <cstring>
++#include <vector>
++#endif
++
++void wifiSessionInit(void) {
++  WifiCaptivePortal.setHostname(getWifiClientHostname());
++#ifdef ESP_PLATFORM
++  eh_wifi_config_t nets[EH_WIFI_MAX];
++  int n = eh_wifi_list(nets, EH_WIFI_MAX);
++  if (n > 0) {
++    std::vector<WifiCredentials> saved;
++    WifiCaptivePortal.getSavedCredentials(saved);
++    for (int i = n - 1; i >= 0 && i < EH_WIFI_MAX; i--) {
++      if (nets[i].ssid[0] == '\0') continue;
++      bool exists = false;
++      for (const auto &s : saved) {
++        if (s.ssid == nets[i].ssid && s.pswd == nets[i].password) {
++          exists = true;
++          break;
++        }
++      }
++      if (!exists) {
++        WifiCredentials creds;
++        creds.ssid = nets[i].ssid;
++        creds.pswd = nets[i].password;
++        WifiCaptivePortal.saveWifiCredentials(creds);
++      }
++    }
++  }
++  memset(nets, 0, sizeof(nets));
++#endif
++}
+ 
+ #ifdef BOARD_TRMNL_X
+ static bool wifiSessionModemNeeded(void) {

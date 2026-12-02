@@ -1,0 +1,32 @@
+{
+  "id": "04a82cf4-db8d-4376-90b2-61657c7aee48",
+  "name": "TRMNL for reTerminal E",
+  "description": "EspHub port of usetrmnl/trmnl-firmware (commit d7450544) for Seeed Studio reTerminal E1001, Seeed Studio reTerminal E1002, Seeed Studio reTerminal E1003, and Seeed Studio reTerminal E1004. Official GPL-3.0 e-paper dashboard firmware supporting the TRMNL cloud service or a self-hosted BYOS backend, Wi-Fi provisioning portal, PNG/BMP/JPEG rendering, and deep-sleep scheduled refreshes. Requires pairing with a TRMNL server or compatible BYOS backend; upstream OTA is disabled in favor of EspHub Bootloader.",
+  "boards": [
+    "seeed-studio/reterminal-e1001",
+    "seeed-studio/reterminal-e1002",
+    "seeed-studio/reterminal-e1003",
+    "seeed-studio/reterminal-e1004"
+  ],
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/e1001-dashboard.png"
+    },
+    {
+      "file": "images/e1003-dashboard.png"
+    },
+    {
+      "file": "images/wifi-setup.png"
+    }
+  ],
+  "upstream": "https://github.com/usetrmnl/trmnl-firmware/tree/d74505441376f5082b054e3e1ec1b42b80e20b08",
+  "tags": [
+    "epaper",
+    "dashboard"
+  ],
+  "author_id": "esphub"
+}
