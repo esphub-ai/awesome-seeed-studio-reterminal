@@ -236,12 +236,14 @@ def build_project(
         os.environ,
         IDF_TARGET=board["soc"],
         EH_PROJECT_DIR=str(project_dir.resolve()),
+        EH_BOARD_ID=board_id,
     )
     options = [
         f"-DSDKCONFIG={config}",
         f"-DPROJECT_VER={version}",
         f"-DEH_SDK_TAG={sdk_tag}",
         f"-DEH_PROJECT_DIR={project_dir.resolve()}",
+        f"-DEH_BOARD_ID={board_id}",
         f"-DEH_APP_NAME={slug}",
     ]
     if "boot_key_gpio" in board:

@@ -1,0 +1,3 @@
+dependencies:
+  trmnl_core:
+    path: "${EH_PROJECT_DIR}/trmnl_core"
