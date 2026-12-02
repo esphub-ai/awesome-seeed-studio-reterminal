@@ -15,7 +15,7 @@ EspHub projects and firmware examples for the **Seeed Studio reTerminal E** seri
 
 | Slug | Name | Boards | EspHub Project ID |
 |---|---|---|---|
-| `trmnl` | TRMNL for reTerminal E | `seeed-studio/reterminal-e1001`, `seeed-studio/reterminal-e1002`, `seeed-studio/reterminal-e1003`, `seeed-studio/reterminal-e1004` | `04a82cf4-db8d-4376-90b2-61657c7aee48` |
+| `trmnl` | TRMNL for reTerminal E | `seeed-studio/reterminal-e1001`, `seeed-studio/reterminal-e1002`, `seeed-studio/reterminal-e1003`, `seeed-studio/reterminal-e1004` | `d34ceb54-1c6d-4e9b-becb-fb2d37a7a627` |
 
 ## Local Validation & Build
 
