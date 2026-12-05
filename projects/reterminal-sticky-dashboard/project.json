@@ -1,0 +1,29 @@
+{
+  "id": "eb176afd-2ff6-422a-b97a-f3381a3f2b4a",
+  "name": "reTerminal Sticky Dashboard Demo",
+  "description": "EspHub port of Seeed-Projects/OSHW-reTerminal-Sticky (commit 53b67d85) for Seeed Studio reTerminal Sticky. The official Seeed ESP-IDF dashboard demo drives every onboard peripheral from one six-page e-paper app: Home (four-level grayscale), Sensor (SHT40 temperature and humidity), Battery (BQ27220 charge and external power), Note (text from TEST.TXT on a FAT MicroSD card), IMU (LSM6DS3 gravity arrow) and Microphone (one-second PDM capture with RMS and peak). UP/DOWN or a horizontal swipe changes page, a short AI press refreshes, and a 2-second AI hold beeps and enters deep sleep; AI wakes it and restores the page. The PCF8563 time is shown as stored and updates each minute with a partial refresh. EspHub manages Wi-Fi.",
+  "boards": [
+    "seeed-studio/reterminal-sticky"
+  ],
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/sensor.png"
+    },
+    {
+      "file": "images/battery.png"
+    },
+    {
+      "file": "images/microphone.png"
+    }
+  ],
+  "upstream": "https://github.com/Seeed-Projects/OSHW-reTerminal-Sticky/tree/53b67d8536bb187f5a456912ef1a6912155e01d3/examples/esp-idf/dashboard",
+  "tags": [
+    "example",
+    "epaper",
+    "dashboard"
+  ]
+}

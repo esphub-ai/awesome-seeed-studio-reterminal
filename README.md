@@ -1,6 +1,6 @@
 # awesome-seeed-studio-reterminal
 
-EspHub projects and firmware examples for the **Seeed Studio reTerminal E** series (`seeed-studio/reterminal-e1001`, `seeed-studio/reterminal-e1002`, `seeed-studio/reterminal-e1003`, `seeed-studio/reterminal-e1004`).
+EspHub projects and firmware examples for the **Seeed Studio reTerminal E** series (`seeed-studio/reterminal-e1001`, `seeed-studio/reterminal-e1002`, `seeed-studio/reterminal-e1003`, `seeed-studio/reterminal-e1004`) and the **Seeed Studio reTerminal Sticky** (`seeed-studio/reterminal-sticky`).
 
 ## Supported Boards
 
@@ -10,11 +10,13 @@ EspHub projects and firmware examples for the **Seeed Studio reTerminal E** seri
 | `seeed-studio/reterminal-e1002` | Seeed Studio reTerminal E1002 | `esp32s3` | 32 MB (Quad) | Octal |
 | `seeed-studio/reterminal-e1003` | Seeed Studio reTerminal E1003 | `esp32s3` | 32 MB (Quad) | Octal |
 | `seeed-studio/reterminal-e1004` | Seeed Studio reTerminal E1004 | `esp32s3` | 32 MB (Quad) | Octal |
+| `seeed-studio/reterminal-sticky` | Seeed Studio reTerminal Sticky | `esp32s3` | 32 MB (Quad) | Octal |
 
-## Projects (1)
+## Projects (2)
 
 | Slug | Name | Boards | EspHub Project ID |
 |---|---|---|---|
+| `reterminal-sticky-dashboard` | reTerminal Sticky Dashboard Demo | `seeed-studio/reterminal-sticky` | `eb176afd-2ff6-422a-b97a-f3381a3f2b4a` |
 | `trmnl` | TRMNL for reTerminal E | `seeed-studio/reterminal-e1001`, `seeed-studio/reterminal-e1002`, `seeed-studio/reterminal-e1003`, `seeed-studio/reterminal-e1004` | `d34ceb54-1c6d-4e9b-becb-fb2d37a7a627` |
 
 ## Local Validation & Build
@@ -35,5 +37,6 @@ Hold the listed button while powering on the board. Keep it pressed until the ap
 | `seeed-studio/reterminal-e1002` | KEY1 |
 | `seeed-studio/reterminal-e1003` | KEY1 |
 | `seeed-studio/reterminal-e1004` | KEY0 |
+| `seeed-studio/reterminal-sticky` | UP (GPIO5); press Reset while holding UP. On battery, also hold AI to power on. |
 
 For an in-app **Return to EspHub Bootloader** action, include `eh_agent.h` and call `eh_enter_bootloader()` after `eh_agent_start()` succeeds. The device restarts on success. If the call returns an error, report it in the application.

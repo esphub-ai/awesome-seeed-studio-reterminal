@@ -11,6 +11,7 @@ export const supportedBoards = new Set([
   "seeed-studio/reterminal-e1002",
   "seeed-studio/reterminal-e1003",
   "seeed-studio/reterminal-e1004",
+  "seeed-studio/reterminal-sticky",
 ]);
 
 export const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
