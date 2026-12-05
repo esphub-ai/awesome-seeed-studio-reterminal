@@ -1,0 +1,5 @@
+dependencies:
+  # Required by the bundled Espressif button component (upstream dependencies.lock pins 0.5.3).
+  espressif/cmake_utilities: "==0.5.3"
+  sticky_dashboard:
+    path: "${EH_PROJECT_DIR}/sticky_dashboard"

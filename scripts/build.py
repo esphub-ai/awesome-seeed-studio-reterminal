@@ -61,6 +61,13 @@ BOARDS = {
         "flash_bus": "quad",
         "psram": "octal",
     },
+    "seeed-studio/reterminal-sticky": {
+        "boot_key_gpio": 5,
+        "soc": "esp32s3",
+        "flash_mb": 32,
+        "flash_bus": "quad",
+        "psram": "octal",
+    },
 }
 
 ESP_IMAGE_HEADER_MAGIC = 0xE9
